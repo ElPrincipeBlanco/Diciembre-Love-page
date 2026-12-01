@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#51216c"/><stop offset="1" stop-color="#08051d"/></linearGradient><linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fff0cf"/><stop offset="1" stop-color="#e8d0a8"/></linearGradient></defs>
+<rect width="512" height="512" rx="90" fill="url(#bg)"/>
+<g fill="#f4dca9" opacity=".65"><circle cx="104" cy="122" r="7"/><circle cx="407" cy="99" r="6"/><circle cx="75" cy="378" r="5"/><circle cx="430" cy="399" r="7"/></g>
+<rect x="66" y="156" width="380" height="230" rx="26" fill="#09051d" opacity=".38" transform="translate(0 12)"/>
+<rect x="64" y="146" width="384" height="240" rx="28" fill="url(#paper)"/>
+<path d="M66 168 256 315 446 168" fill="none" stroke="#c9a36d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 365 208 248M447 365 304 248" fill="none" stroke="#d5b17d" stroke-width="4" opacity=".75"/>
+<circle cx="256" cy="282" r="62" fill="#b31635"/><circle cx="256" cy="282" r="49" fill="#d62b49"/>
+<path d="M256 317c-9-8-42-29-42-50 0-22 26-31 42-11 16-20 42-11 42 11 0 21-33 42-42 50Z" fill="#fff0cf"/>
+</svg>
