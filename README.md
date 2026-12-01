@@ -7,12 +7,16 @@ Regalo web interactivo: un calendario romántico de 31 sobres, uno por cada día
 - `manifest.webmanifest`: configuración para instalar la página en dispositivos compatibles.
 - `sw.js`: caché local para facilitar aperturas posteriores sin conexión.
 - `icons/icon.svg`: icono del regalo.
-- `.github/workflows/pages.yml`: publicación automática con GitHub Actions.
+- `.nojekyll`: evita que GitHub Pages procese archivos como sitio Jekyll.
 
-## Publicación
-El repositorio es público. Para activar el despliegue, abre **Settings → Pages** y selecciona **GitHub Actions** como Source. El flujo `Publicar Diciembre Love` desplegará el sitio automáticamente en cada cambio de `main`.
+## Activar la página pública
+En **Settings → Pages**, selecciona:
+- **Source:** Deploy from a branch
+- **Branch:** main
+- **Folder:** /(root)
 
-URL prevista: https://elprincipeblanco.github.io/Diciembre-Love-page/
+Pulsa **Save**. El sitio se servirá desde:
+https://elprincipeblanco.github.io/Diciembre-Love-page/
 
 ## Pruebas y privacidad
 - `?dia=15` simula el 15 de diciembre de 2026.
@@ -23,6 +27,3 @@ URL prevista: https://elprincipeblanco.github.io/Diciembre-Love-page/
 
 ## Personalización
 En `index.html`, la constante `NOMBRE` está vacía (`NOMBRE=""`). Puede completarse con el nombre de la destinataria antes de compartir el regalo.
-
-
-El sitio se publica mediante el flujo automático de GitHub Actions configurado en `.github/workflows/pages.yml`.
