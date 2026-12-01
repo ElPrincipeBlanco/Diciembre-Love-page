@@ -23,3 +23,6 @@ URL prevista: https://elprincipeblanco.github.io/Diciembre-Love-page/
 
 ## Personalización
 En `index.html`, la constante `NOMBRE` está vacía (`NOMBRE=""`). Puede completarse con el nombre de la destinataria antes de compartir el regalo.
+
+
+El sitio se publica mediante el flujo automático de GitHub Actions configurado en `.github/workflows/pages.yml`.
