@@ -57,12 +57,40 @@ hr{border:0;height:1px;margin:18px 0;background:linear-gradient(90deg,transparen
 .sg{font:26px var(--script);color:var(--red);text-align:right;margin:0 0 18px}
 .cta{display:block;width:100%;border:0;border-radius:30px;padding:14px;background:var(--red);color:#FFF3E0;font:italic 18px var(--serif);cursor:pointer}
 .cta:disabled{opacity:.7}
-.song{background:#EBD3AE;border:1px solid var(--gold);border-radius:14px;padding:14px 16px;margin:6px 0}
-.song small{font:12px var(--script);letter-spacing:.22em;color:var(--ink2)}
-.song h3{font:italic 400 28px/1.1 var(--serif);margin:6px 0 2px}
-.song p{margin:0 0 12px;color:var(--ink2);font-size:15px}
-.song .nn{margin:8px 0 10px;font-size:14px;text-align:center}
-.song a{display:block;text-align:center;color:var(--red);font-size:15px;padding:4px}
+.music-casket{
+ position:relative;isolation:isolate;overflow:hidden;
+ margin:20px 0 13px;padding:21px 18px 16px;
+ border:1px solid rgba(205,169,103,.8);border-radius:20px;
+ background:radial-gradient(ellipse at 50% 0%,rgba(181,135,88,.2),transparent 58%),linear-gradient(155deg,#171629 0%,#282039 52%,#351d32 100%);
+ box-shadow:0 13px 28px rgba(37,20,39,.2),inset 0 1px 0 rgba(255,245,218,.16);
+ color:#F6E8CD;text-align:center;
+}
+.music-casket:before{content:"";position:absolute;inset:7px;border:1px solid rgba(222,186,124,.27);border-radius:14px;pointer-events:none;z-index:-1}
+.music-casket:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(222,186,124,.08);border-radius:50%;top:-125px;left:50%;transform:translateX(-50%);box-shadow:0 0 0 13px rgba(222,186,124,.025),0 0 0 27px rgba(222,186,124,.018);pointer-events:none;z-index:-1}
+.casket-ornament{display:flex;justify-content:center;align-items:center;gap:10px;color:#D7B77C;font:10px var(--script);letter-spacing:.18em}
+.casket-ornament span:first-child,.casket-ornament span:last-child{font:18px Georgia,serif;color:#E5C990}
+.casket-note{font:28px/1.2 Georgia,serif;color:#D9B87C;margin:8px auto 5px;text-shadow:0 0 16px rgba(235,203,149,.22)}
+.music-casket h3{font:italic 400 clamp(25px,6.3vw,31px)/1.16 var(--serif);color:#FFF0D6;margin:0 auto 11px;max-width:18ch}
+.casket-dedication{font:italic 14px/1.6 var(--serif);color:#D9C9B7;max-width:35ch;margin:0 auto 17px}
+.casket-play{display:flex;justify-content:center;align-items:center;gap:9px;width:100%;max-width:100%;min-height:51px;padding:12px 17px;border:1px solid #E5CB97;border-radius:30px;background:linear-gradient(135deg,#E9D1A4,#C89C61);color:#362331;box-shadow:0 5px 14px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.55);font:italic 17px var(--serif);cursor:pointer}
+.casket-play:active{transform:translateY(1px);box-shadow:0 2px 7px rgba(0,0,0,.2)}
+.casket-play:disabled{opacity:.72;cursor:wait}
+.play-symbol{font:22px/1 Georgia,serif;color:#8E2638}
+.casket-state{font:italic 12px/1.45 var(--serif);color:#C9B89F;margin:11px 0 1px}
+.casket-credits{margin:13px auto 0;padding-top:9px;border-top:1px solid rgba(218,187,131,.23);max-width:100%;text-align:center}
+.casket-credits summary{list-style:none;cursor:pointer;color:#D8BC8F;font:11px var(--script);letter-spacing:.1em}
+.casket-credits summary::-webkit-details-marker{display:none}
+.casket-credits summary:after{content:"  ＋";color:#E4C98F}
+.casket-credits[open] summary:after{content:"  −"}
+.casket-credits p{font:10px/1.55 var(--serif);color:#CDBDAA;margin:7px 0 0;overflow-wrap:anywhere}
+.casket-credits a{display:inline;color:#F0D4A3;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:390px){
+ .music-casket{padding:19px 14px 15px;border-radius:17px;margin-top:17px}
+ .casket-ornament{font-size:9px;letter-spacing:.14em}
+ .music-casket h3{font-size:25px}
+ .casket-dedication{font-size:13px;line-height:1.55}
+ .casket-play{min-height:49px;font-size:16px}
+}
 </style></head>
 <body>
 <div id="sky"></div>
@@ -83,7 +111,7 @@ hr{border:0;height:1px;margin:18px 0;background:linear-gradient(90deg,transparen
 <div id="ov"><div id="env"></div><article id="let"></article></div>
 <script>
 "use strict";
-const D={"letters": [{"k": "Para empezar", "t": "Empieza diciembre", "b": "Hoy empieza algo pequeño y hecho con cariño: un sobre cada día, hasta el último. Dentro no hay cosas, hay pedacitos de lo que siento por ti. Que diciembre no pase de largo: que se quede contigo.", "song": null, "nana": -1}, {"k": "Poema", "t": "Primer verso", "b": "Hoy no te traigo cosas que se acaben,\nni regalos que quepan en un lazo.\nTe traigo un verso nuevo cada noche\ny el mismo corazón de siempre, intacto.\n\nDiciembre trae su frío y sus estrellas;\nyo traigo mis dos manos y mi casa.\nTú pon la risa, que con esa luz\nalcanza para todo lo que falta.", "song": null, "nana": -1}, {"k": "Un vale", "t": "Un abrazo largo", "b": "Este vale se canjea por un abrazo de los de verdad: sin prisa, sin mirar el reloj, hasta que tú decidas soltar. Válido hoy, mañana y siempre. No caduca.", "song": null, "nana": -1}, {"k": "Una canción", "t": "Hoy suena algo", "b": "Hoy el sobre trae música. Hay canciones que, cuando suenan, me llevan directo a ti, y esta es una de ellas. Escucha primero la nana que hice para ti; después busca su versión de cuna, apaga la luz y piensa en mí un ratito. Yo estaré pensando en ti.", "song": {"t": "Happier", "a": "Marshmello y Bastille", "q": ""}, "nana": 0}, {"k": "Un motivo", "t": "Contigo, lo simple", "b": "Me gusta cómo, contigo, hasta lo más simple se siente como un plan. Un café, un paseo, una tarde sin hacer nada. Ese es mi motivo de hoy, y hay muchos más esperando en los próximos sobres.", "song": null, "nana": -1}, {"k": "Poema", "t": "Lo que no sé decir", "b": "Hay palabras que se me quedan cortas\ncuando te miro y quiero describirte.\nNo hay adjetivo que no se me gaste,\nni mapa que me enseñe a repetirte.\n\nPor eso te lo digo con lo simple:\ncon un sobre, una luz, un buenos días.\nSi el amor tiene idioma, el mío es este:\nquedarme a tu lado cada día.", "song": null, "nana": -1}, {"k": "Un plan", "t": "Noche de película", "b": "Plan para esta semana: tú eliges la película, yo hago las palomitas y nadie toca el teléfono. Si a la mitad te vence el sueño, yo sigo viéndola a tu lado.", "song": null, "nana": -1}, {"k": "Un recuerdo", "t": "Cierra los ojos", "b": "Piensa en uno de nuestros mejores días. Ese. Ya sabes cuál. Quédate un minuto allí, con todos sus detalles. Yo también estoy en ese recuerdo, y te prometo que no me canso de volver.", "song": null, "nana": -1}, {"k": "Un vale", "t": "Un desayuno", "b": "Vale por un desayuno preparado por mí, en la cama o donde quieras. Prometo no quemar nada. Y si quemo algo, prometo reírme contigo.", "song": null, "nana": -1}, {"k": "Poema", "t": "Tu risa", "b": "Si tu risa fuera una ciudad,\nyo viviría en su calle más ruidosa.\nPondría una mesa junto a la ventana\npara verla encender cada cosa.\n\nY cuando el mundo apague sus faroles,\nyo sabría el camino a oscuras:\nbastaría con seguir ese sonido\nque le devuelve al día su hermosura.", "song": null, "nana": -1}, {"k": "Una canción", "t": "Música para esta noche", "b": "Otro sobre con música. Algunas canciones se quedan a vivir en uno, y esta se quedó con tu nombre. Escucha la nana de hoy y luego busca su versión de cuna: sin voz, bajito, para que el resto lo cante tu recuerdo.", "song": {"t": "Ángel", "a": "Cristian Castro", "q": ""}, "nana": 1}, {"k": "Gracias", "t": "Por lo invisible", "b": "Gracias por las cosas que casi nadie ve: los mensajes a tiempo, la paciencia, el «llegué bien», la mano justo en el momento justo. Se notan. Yo las noto todas.", "song": null, "nana": -1}, {"k": "Una pregunta", "t": "Cuéntamelo esta noche", "b": "Pregunta para esta noche: ¿cuál fue el momento de este año en que más te sentiste en casa? Respóndeme con calma. Quiero escuchar la historia completa.", "song": null, "nana": -1}, {"k": "Poema", "t": "Mapa", "b": "No necesito mapa si me llamas:\ntu voz me ubica mejor que cualquier norte.\nSe vuelve casa el sitio donde estás\ny el tiempo, un lugar que no corre.\n\nQue me falten la brújula y la hora,\nque se borren los planos y las rutas:\nmientras tu nombre sea mi dirección,\nyo siempre llego, aunque llegue a oscuras.", "song": null, "nana": -1}, {"k": "A mitad de camino", "t": "Medio diciembre", "b": "Medio diciembre ya, y todavía me quedan cosas por decirte. Querer a alguien es hacerlo de a poquito y todos los días, y eso es lo que quiero seguir haciendo contigo.", "song": null, "nana": -1}, {"k": "Un vale", "t": "Un masaje", "b": "Vale por un masaje de cuello y hombros, con música suave y sin límite de tiempo. Se canjea en cuanto lo pidas. Sin letra pequeña.", "song": null, "nana": -1}, {"k": "Una canción", "t": "Lo que calla la voz", "b": "Hoy la música dice lo que yo a veces me callo. Ponla bajito, cierra los ojos y escucha primero la nana de hoy; después busca su versión de cuna. Si te acuerdas de mí en algún momento de la melodía, entonces ya funcionó.", "song": {"t": "Me muero", "a": "La Quinta Estación", "q": ""}, "nana": 2}, {"k": "Gracias", "t": "Por quedarte", "b": "Gracias por quedarte en los días raros, en los cansados, en los de mal humor. Querer también se aprende, y tú me lo enseñas sin darte cuenta.", "song": null, "nana": -1}, {"k": "Una canción", "t": "La canción de la ilusión", "b": "Hay canciones que hablan de ilusiones y de sueños, y esta es de las que más me recuerdan a ti. Escucha la nana de hoy y luego su versión de cuna, sin letra, y deja que las palabras las ponga tu corazón.", "song": {"t": "Dulce ilusión", "a": "", "q": "dulce ilusión canción de cuna instrumental"}, "nana": 3}, {"k": "Poema", "t": "Calendario", "b": "Si pudiera doblar el calendario\ny dejarte un abrazo en cada mes,\nno habría día sin tu nombre escrito\nni un «ya veremos» que fuera «tal vez».\n\nPero el tiempo no se deja doblar\ny yo no sé más que hacer el intento:\nte escribo cada día un poco más\ny el resto lo hace el sentimiento.", "song": null, "nana": -1}, {"k": "Un recuerdo", "t": "El momento en que todo cambió", "b": "Piensa en el momento en que sentiste que esto era distinto a todo lo demás. No me lo cuentes todavía. Guárdalo. Yo tengo el mío, y a veces creo que es el mismo.", "song": null, "nana": -1}, {"k": "Un vale", "t": "Un día para elegir", "b": "Vale por un día entero en el que tú decides: el plan, la música, la película, la comida y hasta la hora de dormir. Yo solo digo que sí.", "song": null, "nana": -1}, {"k": "Una canción", "t": "Para escuchar muy cerca", "b": "Hoy te dedico «Perfect», de Ed Sheeran: una canción para escuchar muy cerca, sin hablar. Pon primero la nana de hoy y luego su versión de cuna. Y si estoy cerca, mejor aún: se escucha mejor abrazados.", "song": {"t": "Perfect", "a": "Ed Sheeran", "q": ""}, "nana": 4}, {"k": "Nochebuena", "t": "Esta noche", "b": "Esta noche la ciudad se enciende\ny las mesas se llenan de voces.\nYo me quedo en un rincón de silencio,\nbrindando por ti, bajito, a escondidas.\n\nSi me dejaran pedir un deseo,\nno pediría nieve ni oro:\npediría otro año con tu nombre\ny la misma luz en la ventana.", "song": null, "nana": -1}, {"k": "Navidad", "t": "Feliz Navidad", "b": "Hoy el mejor regalo ya lo tengo, y no cabe en ningún sobre: eres tú. Feliz Navidad, mi amor. Gracias por hacer que cada día se sienta un poco más como en casa.", "song": null, "nana": -1}, {"k": "Una canción", "t": "Suena a promesa", "b": "Esta es una de esas canciones que suenan a promesa. Escucha la nana de hoy y luego busca su versión de cuna. Y recuerda: yo no tengo prisa; contigo, lo bueno se hace con tiempo.", "song": {"t": "A Thousand Years", "a": "Christina Perri", "q": ""}, "nana": 5}, {"k": "Poema", "t": "Lo que viene", "b": "Lo que viene no lo sé,\npero sé con quién lo quiero:\ncon tus pasos junto a mis pasos,\ncon tus dudas y mis miedos,\ncon los domingos sin prisa\ny los lunes de remedio.\n\nSi el futuro es una puerta,\nyo la abro contigo, de a dos.\nQue lo que venga, que venga,\nmientras me lo diga tu voz.", "song": null, "nana": -1}, {"k": "Una pregunta", "t": "¿Y si nos vamos?", "b": "Pregunta para soñar: si pudiéramos pasar una semana en cualquier lugar del mundo, ¿a dónde iríamos? Piénsalo bien. Yo ya empecé a imaginar la maleta.", "song": null, "nana": -1}, {"k": "Una promesa", "t": "Pequeñas promesas", "b": "Te prometo seguir eligiéndote en los días buenos y, sobre todo, en los difíciles. Te prometo escuchar aunque no tenga solución, y quedarme aunque no sepa qué decir.", "song": null, "nana": -1}, {"k": "Gracias", "t": "Casi al final", "b": "Mañana se abre el último sobre, pero no quiero que sea una despedida: es una pausa. Gracias por abrirlos con ilusión. Se nota que los esperabas, y eso es lo mejor que pudiste darme.", "song": null, "nana": -1}, {"k": "El último sobre", "t": "Treinta y un días", "b": "Treinta y un días, treinta y un sobres y la misma conclusión: te quiero. No por diciembre ni por las fiestas, sino por cada día corriente en el que haces extraordinario lo que toca.\n\nSi diciembre se va, que se lleve el frío\ny que se quede lo que armamos:\nun calendario lleno de sobres\ny una vida entera por abrir.\n\nGracias por ser mi mejor recuerdo y mi mejor plan. Esto no termina aquí.", "song": null, "nana": -1}], "chords": {"C": "C3 G3 E4", "G": "G2 D3 B3", "Am": "A2 E3 C4", "F": "F2 C3 A3", "D": "D3 A3 F#4", "Em": "E3 B3 G4", "E": "E2 B2 G#3", "A": "A2 E3 C#4", "Bm": "B2 F#3 D4", "Bb": "Bb2 F3 D4", "Dm": "D3 A3 F4", "Gm": "G2 D3 Bb3", "Eb": "Eb3 Bb3 G4", "Cm": "C3 G3 Eb4", "Ab": "Ab2 Eb3 C4"}, "nanas": [{"n": "Nana de las estrellas", "bpm": 72, "mel": "G4:1 C5:1 E5:1 | D5:2 C5:1 | G4:1 B4:1 D5:1 | C5:3 | E5:1 G5:1 E5:1 | D5:2 B4:1 | C5:1 D5:1 B4:1 | C5:3 | G4:1 C5:1 E5:1 | F5:2 E5:1 | D5:1 E5:1 D5:1 | G4:3 | A4:1 C5:1 E5:1 | D5:2 B4:1 | G4:1 B4:1 D5:1 | C5:3", "ch": "C C G C C G G C C F G G Am G G C"}, {"n": "Nana de la nieve", "bpm": 66, "mel": "B4:1 D5:1 G5:1 | F#5:2 D5:1 | E5:1 G5:1 B4:1 | D5:3 | B4:1 D5:1 G5:1 | A5:2 F#5:1 | E5:1 D5:1 C5:1 | B4:3 | D5:1 G5:1 B5:1 | A5:2 F#5:1 | G5:1 E5:1 B4:1 | E5:2 G5:1 | B4:1 D5:1 G5:1 | F#5:2 E5:1 | A4:1 C5:1 D5:1 | G4:3", "ch": "G D Em D G D C G G D Em C G D D G"}, {"n": "Nana del hogar", "bpm": 60, "mel": "A4:2 C5:1 | D5:2 Bb4:1 | C5:1 E5:1 G5:1 | F5:3 | A4:1 C5:1 F5:1 | D5:2 A4:1 | Bb4:1 D5:1 F5:1 | E5:3 | C5:1 F5:1 A5:1 | G5:2 F5:1 | Bb4:1 D5:1 G5:1 | E5:2 C5:1 | A4:1 D5:1 F5:1 | D5:2 F5:1 | E5:1 D5:1 C5:1 | C5:1 A4:1 F4:1", "ch": "F Bb C F F Dm Bb C F Bb Gm C Dm Bb C F"}, {"n": "Nana de medianoche", "bpm": 56, "mel": "E5:2 C5:1 | A4:2 C5:1 | A4:1 C5:1 F5:1 | B4:2 G#4:1 | C5:1 E5:1 A5:1 | G5:2 D5:1 | F5:2 C5:1 | E5:2 B4:1 | A4:1 C5:1 E5:1 | D5:2 F5:1 | B4:1 D5:1 G5:1 | E5:2 C5:1 | A4:1 C5:1 F5:1 | E5:1 G#4:1 B4:1 | D5:1 B4:1 G#4:1 | A4:3", "ch": "Am Am F E Am G F E Am Dm G C F E E Am"}, {"n": "Nana de la lluvia", "bpm": 63, "mel": "F#5:1 A5:1 F#5:1 | E5:2 C#5:1 | D5:1 F#5:1 B4:1 | E5:3 | D5:1 F#5:1 A5:1 | G5:2 D5:1 | E5:1 C#5:1 A4:1 | D5:3 | B4:1 D5:1 F#5:1 | B5:2 G5:1 | A5:1 F#5:1 D5:1 | C#5:2 E5:1 | D5:1 B4:1 F#4:1 | G4:1 B4:1 D5:1 | E5:1 D5:1 C#5:1 | F#4:1 A4:1 D4:1", "ch": "D A Bm A D G A D Bm G D A Bm G A D"}, {"n": "Nana de los sueños", "bpm": 69, "mel": "G4:1 Bb4:1 Eb5:1 | D5:2 Bb4:1 | C5:1 Eb5:1 G5:1 | F5:3 | G4:1 Bb4:1 Eb5:1 | Eb5:2 C5:1 | D5:1 F5:1 D5:1 | Eb5:3 | G4:1 C5:1 Eb5:1 | Ab4:1 C5:1 Eb5:1 | Bb4:1 D5:1 F5:1 | G5:2 Eb5:1 | Eb5:1 G5:1 Eb5:1 | C5:2 Ab4:1 | D5:1 C5:1 Bb4:1 | Bb4:1 G4:1 Eb4:1", "ch": "Eb Bb Cm Bb Eb Ab Bb Eb Cm Ab Bb Eb Cm Ab Bb Eb"}]},NOMBRE="",SIL="data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA";
+const D={"letters":[{"k":"Para empezar","t":"Empieza diciembre","b":"Hoy empieza algo pequeño y hecho con cariño: un sobre cada día, hasta el último. Dentro no hay cosas, hay pedacitos de lo que siento por ti. Que diciembre no pase de largo: que se quede contigo.","song":null,"nana":-1},{"k":"Poema","t":"Primer verso","b":"Hoy no te traigo cosas que se acaben,\nni regalos que quepan en un lazo.\nTe traigo un verso nuevo cada noche\ny el mismo corazón de siempre, intacto.\n\nDiciembre trae su frío y sus estrellas;\nyo traigo mis dos manos y mi casa.\nTú pon la risa, que con esa luz\nalcanza para todo lo que falta.","song":null,"nana":-1},{"k":"Un vale","t":"Un abrazo largo","b":"Este vale se canjea por un abrazo de los de verdad: sin prisa, sin mirar el reloj, hasta que tú decidas soltar. Válido hoy, mañana y siempre. No caduca.","song":null,"nana":-1},{"k":"Una canción","t":"Hoy suena algo","b":"Hoy el sobre trae música. Hay canciones que, cuando suenan, me llevan directo a ti, y esta es una de ellas. Escucha primero la nana que hice para ti; después busca su versión de cuna, apaga la luz y piensa en mí un ratito. Yo estaré pensando en ti.","song":{"t":"Happier","a":"Marshmello y Bastille","q":""},"nana":0},{"k":"Un motivo","t":"Contigo, lo simple","b":"Me gusta cómo, contigo, hasta lo más simple se siente como un plan. Un café, un paseo, una tarde sin hacer nada. Ese es mi motivo de hoy, y hay muchos más esperando en los próximos sobres.","song":null,"nana":-1},{"k":"Poema","t":"Lo que no sé decir","b":"Hay palabras que se me quedan cortas\ncuando te miro y quiero describirte.\nNo hay adjetivo que no se me gaste,\nni mapa que me enseñe a repetirte.\n\nPor eso te lo digo con lo simple:\ncon un sobre, una luz, un buenos días.\nSi el amor tiene idioma, el mío es este:\nquedarme a tu lado cada día.","song":null,"nana":-1},{"k":"Un plan","t":"Noche de película","b":"Plan para esta semana: tú eliges la película, yo hago las palomitas y nadie toca el teléfono. Si a la mitad te vence el sueño, yo sigo viéndola a tu lado.","song":null,"nana":-1},{"k":"Un recuerdo","t":"Cierra los ojos","b":"Piensa en uno de nuestros mejores días. Ese. Ya sabes cuál. Quédate un minuto allí, con todos sus detalles. Yo también estoy en ese recuerdo, y te prometo que no me canso de volver.","song":null,"nana":-1},{"k":"Un vale","t":"Un desayuno","b":"Vale por un desayuno preparado por mí, en la cama o donde quieras. Prometo no quemar nada. Y si quemo algo, prometo reírme contigo.","song":null,"nana":-1},{"k":"Poema","t":"Tu risa","b":"Si tu risa fuera una ciudad,\nyo viviría en su calle más ruidosa.\nPondría una mesa junto a la ventana\npara verla encender cada cosa.\n\nY cuando el mundo apague sus faroles,\nyo sabría el camino a oscuras:\nbastaría con seguir ese sonido\nque le devuelve al día su hermosura.","song":null,"nana":-1},{"k":"Una canción","t":"Música para esta noche","b":"Otro sobre con música. Algunas canciones se quedan a vivir en uno, y esta se quedó con tu nombre. Escucha la nana de hoy y luego busca su versión de cuna: sin voz, bajito, para que el resto lo cante tu recuerdo.","song":{"t":"Ángel","a":"Cristian Castro","q":""},"nana":1},{"k":"Gracias","t":"Por lo invisible","b":"Gracias por las cosas que casi nadie ve: los mensajes a tiempo, la paciencia, el «llegué bien», la mano justo en el momento justo. Se notan. Yo las noto todas.","song":null,"nana":-1},{"k":"Una pregunta","t":"Cuéntamelo esta noche","b":"Pregunta para esta noche: ¿cuál fue el momento de este año en que más te sentiste en casa? Respóndeme con calma. Quiero escuchar la historia completa.","song":null,"nana":-1},{"k":"Poema","t":"Mapa","b":"No necesito mapa si me llamas:\ntu voz me ubica mejor que cualquier norte.\nSe vuelve casa el sitio donde estás\ny el tiempo, un lugar que no corre.\n\nQue me falten la brújula y la hora,\nque se borren los planos y las rutas:\nmientras tu nombre sea mi dirección,\nyo siempre llego, aunque llegue a oscuras.","song":null,"nana":-1},{"k":"A mitad de camino","t":"Medio diciembre","b":"Medio diciembre ya, y todavía me quedan cosas por decirte. Querer a alguien es hacerlo de a poquito y todos los días, y eso es lo que quiero seguir haciendo contigo.","song":null,"nana":-1},{"k":"Un vale","t":"Un masaje","b":"Vale por un masaje de cuello y hombros, con música suave y sin límite de tiempo. Se canjea en cuanto lo pidas. Sin letra pequeña.","song":null,"nana":-1},{"k":"Una canción","t":"Lo que calla la voz","b":"Hoy la música dice lo que yo a veces me callo. Ponla bajito, cierra los ojos y escucha primero la nana de hoy; después busca su versión de cuna. Si te acuerdas de mí en algún momento de la melodía, entonces ya funcionó.","song":{"t":"Me muero","a":"La Quinta Estación","q":""},"nana":2},{"k":"Gracias","t":"Por quedarte","b":"Gracias por quedarte en los días raros, en los cansados, en los de mal humor. Querer también se aprende, y tú me lo enseñas sin darte cuenta.","song":null,"nana":-1},{"k":"Una canción","t":"La canción de la ilusión","b":"Hay canciones que hablan de ilusiones y de sueños, y esta es de las que más me recuerdan a ti. Escucha la nana de hoy y luego su versión de cuna, sin letra, y deja que las palabras las ponga tu corazón.","song":{"t":"Dulce ilusión","a":"","q":"dulce ilusión canción de cuna instrumental"},"nana":3},{"k":"Poema","t":"Calendario","b":"Si pudiera doblar el calendario\ny dejarte un abrazo en cada mes,\nno habría día sin tu nombre escrito\nni un «ya veremos» que fuera «tal vez».\n\nPero el tiempo no se deja doblar\ny yo no sé más que hacer el intento:\nte escribo cada día un poco más\ny el resto lo hace el sentimiento.","song":null,"nana":-1},{"k":"Un recuerdo","t":"El momento en que todo cambió","b":"Piensa en el momento en que sentiste que esto era distinto a todo lo demás. No me lo cuentes todavía. Guárdalo. Yo tengo el mío, y a veces creo que es el mismo.","song":null,"nana":-1},{"k":"Un vale","t":"Un día para elegir","b":"Vale por un día entero en el que tú decides: el plan, la música, la película, la comida y hasta la hora de dormir. Yo solo digo que sí.","song":null,"nana":-1},{"k":"Una canción","t":"Para escuchar muy cerca","b":"Hoy te dedico «Perfect», de Ed Sheeran: una canción para escuchar muy cerca, sin hablar. Pon primero la nana de hoy y luego su versión de cuna. Y si estoy cerca, mejor aún: se escucha mejor abrazados.","song":{"t":"Perfect","a":"Ed Sheeran","q":""},"nana":4},{"k":"Nochebuena","t":"Esta noche","b":"Esta noche la ciudad se enciende\ny las mesas se llenan de voces.\nYo me quedo en un rincón de silencio,\nbrindando por ti, bajito, a escondidas.\n\nSi me dejaran pedir un deseo,\nno pediría nieve ni oro:\npediría otro año con tu nombre\ny la misma luz en la ventana.","song":null,"nana":-1},{"k":"Navidad","t":"Feliz Navidad","b":"Hoy el mejor regalo ya lo tengo, y no cabe en ningún sobre: eres tú. Feliz Navidad, mi amor. Gracias por hacer que cada día se sienta un poco más como en casa.","song":null,"nana":-1},{"k":"Una canción","t":"Suena a promesa","b":"Esta es una de esas canciones que suenan a promesa. Escucha la nana de hoy y luego busca su versión de cuna. Y recuerda: yo no tengo prisa; contigo, lo bueno se hace con tiempo.","song":{"t":"A Thousand Years","a":"Christina Perri","q":""},"nana":5},{"k":"Poema","t":"Lo que viene","b":"Lo que viene no lo sé,\npero sé con quién lo quiero:\ncon tus pasos junto a mis pasos,\ncon tus dudas y mis miedos,\ncon los domingos sin prisa\ny los lunes de remedio.\n\nSi el futuro es una puerta,\nyo la abro contigo, de a dos.\nQue lo que venga, que venga,\nmientras me lo diga tu voz.","song":null,"nana":-1},{"k":"Una pregunta","t":"¿Y si nos vamos?","b":"Pregunta para soñar: si pudiéramos pasar una semana en cualquier lugar del mundo, ¿a dónde iríamos? Piénsalo bien. Yo ya empecé a imaginar la maleta.","song":null,"nana":-1},{"k":"Una promesa","t":"Pequeñas promesas","b":"Te prometo seguir eligiéndote en los días buenos y, sobre todo, en los difíciles. Te prometo escuchar aunque no tenga solución, y quedarme aunque no sepa qué decir.","song":null,"nana":-1},{"k":"Gracias","t":"Casi al final","b":"Mañana se abre el último sobre, pero no quiero que sea una despedida: es una pausa. Gracias por abrirlos con ilusión. Se nota que los esperabas, y eso es lo mejor que pudiste darme.","song":null,"nana":-1},{"k":"El último sobre","t":"Treinta y un días","b":"Treinta y un días, treinta y un sobres y la misma conclusión: te quiero. No por diciembre ni por las fiestas, sino por cada día corriente en el que haces extraordinario lo que toca.\n\nSi diciembre se va, que se lleve el frío\ny que se quede lo que armamos:\nun calendario lleno de sobres\ny una vida entera por abrir.\n\nGracias por ser mi mejor recuerdo y mi mejor plan. Esto no termina aquí.","song":null,"nana":-1}],"chords":{"C":"C3 G3 E4","G":"G2 D3 B3","Am":"A2 E3 C4","F":"F2 C3 A3","D":"D3 A3 F#4","Em":"E3 B3 G4","E":"E2 B2 G#3","A":"A2 E3 C#4","Bm":"B2 F#3 D4","Bb":"Bb2 F3 D4","Dm":"D3 A3 F4","Gm":"G2 D3 Bb3","Eb":"Eb3 Bb3 G4","Cm":"C3 G3 Eb4","Ab":"Ab2 Eb3 C4","F#m":"F#2 C#3 A3","Fm":"F2 C3 Ab3","Gmaj7":"G2 D3 F#3 B3","G6":"G2 D3 E3 B3","D/F#":"F#2 A2 C#3 D4","Em7":"E2 B2 D3 G3","Cmaj7":"C2 G2 B2 E3","G/B":"B1 D3 G3 B3","Am7":"A1 E2 G2 C3","D7":"D2 A2 C3 F#3","Bm7":"B1 F#2 A2 D3","Am9":"A1 E2 G2 B2 C3","E/G#":"G#1 B2 E3 G#3","Fmaj7":"F2 C3 E3 A3","C/E":"E2 G3 C4 E4","Dm7":"D2 A2 C3 F3","Am/C":"C2 E3 A3 C4","B7":"B1 F#2 A2 D#3","E7":"E2 B2 D3 G#3","Dm9":"D2 A2 C3 E3 F3","Bbmaj7":"Bb1 F2 A2 D3","F/A":"A1 C3 F3 A3","Gm7":"G1 D2 F2 Bb2","C7":"C2 G2 Bb2 E3","Fmaj9":"F2 C3 E3 G3 A3","Em9":"E2 B2 D3 F#3 G3","B/D#":"D#2 A2 B2 F#3","F#m7b5":"F#1 C2 E3 A3","Dmaj7":"D2 A2 C#3 F#3","A/C#":"C#2 E3 A3 C#4","F#m7":"F#1 C#2 E3 A3","A7":"A1 E2 G2 C#3","Cmaj9":"C2 G2 B2 D3 E3","G7":"G1 D2 F2 B2"},"nanas":[{"n":"Bajo un cielo de estrellas","bpm":55,"voice":"sampled-music-box","mel":"D5:1 G5:0.5 A5:0.5 B5:1 | A5:1 G5:0.5 E5:0.5 D5:1 | E5:1 G5:0.5 B5:0.5 D6:1 | B5:2 A5:1 | G5:1 A5:0.5 B5:0.5 D6:1 | E6:1 D6:1 B5:1 | A5:1 B5:0.5 D6:0.5 E6:1 | D6:2 B5:1 | G5:0.5 B5:0.5 D6:1 E6:1 | D6:1 B5:1 A5:1 | G5:1 A5:1 B5:1 | D6:2 B5:1 | E6:1 D6:0.5 B5:0.5 A5:1 | G5:1 A5:0.5 B5:0.5 D6:1 | B5:1 A5:1 G5:1 | G5:3","ch":"Gmaj7 D/F# Em7 Cmaj7 G/B Am7 D7 Gmaj7 Em7 Bm7 Cmaj7 G/B Am7 D7 Gmaj7 G6","mood":"Dulce","style":"sweet","line":"Como una lucecita encendida junto a la cama: pequeña, tibia y hecha para recordarte que siempre hay un lugar donde descansar."},{"n":"Copos sobre la ventana","bpm":49,"voice":"sampled-music-box","mel":"E5:2 D5:1 | C5:1 E5:1 A5:1 | G5:2 E5:1 | R:0.5 D5:1.5 C5:1 | A5:1 G5:1 E5:1 | D5:2 E5:1 | F5:1 E5:1 D5:1 | C5:2 A5:1 | E5:1 A5:1 C6:1 | B5:2 A5:1 | G5:1 F5:1 E5:1 | D5:2 B5:1 | C5:1 E5:1 G5:1 | F5:1 E5:1 D5:1 | B5:1 D6:1 E6:1 | A5:3","ch":"Am9 E/G# Fmaj7 C/E Dm7 Am/C B7 E7 Am9 G/B Cmaj7 Dm7 Fmaj7 B7 E7 Am9","mood":"Nostálgica","style":"nostalgic","line":"Para esas noches en que la memoria se sienta a nuestro lado. Que cada nota abrace lo que extrañamos y cuide lo que todavía nos espera."},{"n":"Donde descansa el corazón","bpm":48,"voice":"sampled-music-box","mel":"A5:1 C6:1 F6:1 | E6:2 D6:1 | C6:1 A5:1 G5:1 | A5:2 C6:1 | F6:1 E6:0.5 C6:0.5 A5:1 | G5:2 A5:1 | C6:1 D6:1 F6:1 | E6:2 C6:1 | A5:1 C6:1 F6:1 | G6:2 F6:1 | E6:1 D6:1 C6:1 | A5:2 C6:1 | Bb5:1 D6:1 F6:1 | E6:1 C6:1 A5:1 | G5:1 A5:1 C6:1 | F6:3","ch":"Fmaj7 C/E Dm9 Am7 Bbmaj7 F/A Gm7 C7 Fmaj7 C/E Dm7 Am/C Bbmaj7 Gm7 C7 Fmaj9","mood":"Celestial","style":"celestial","line":"Hay una paz que no viene del cielo, sino de saber que existes. Esta melodía quiere acercarse a esa calma y quedarse un momento contigo."},{"n":"La hora azul","bpm":46,"voice":"sampled-music-box","mel":"B5:1 A5:1 G5:1 | F#5:2 E5:1 | D5:1 F#5:1 A5:1 | G5:2 F#5:1 | E5:1 G5:1 B5:1 | A5:2 G5:1 | F#5:1 E5:1 D5:1 | B5:2 F#5:1 | G5:1 B5:1 D6:1 | C6:2 B5:1 | A5:1 G5:1 F#5:1 | E5:2 G5:1 | F#5:1 A5:1 C6:1 | B5:1 A5:1 F#5:1 | G5:1 F#5:1 E5:1 | E5:3","ch":"Em9 B/D# Cmaj7 G/B Am7 Em/G F#m7b5 B7 Em9 D/F# Gmaj7 Cmaj7 Am7 B7 Em9 Em9","mood":"Nostálgica","style":"minor","line":"La hora en que el mundo baja la voz y el corazón recuerda sin hacer ruido. Una melodía para lo que sigue viviendo, incluso en la distancia."},{"n":"Lluvia en el cristal","bpm":53,"voice":"sampled-music-box","mel":"A5:0.5 D6:0.5 F#6:1 E6:1 | D6:1 A5:0.5 B5:0.5 F#5:1 | A5:0.5 D6:0.5 F#6:1 A6:1 | G6:1 F#6:1 E6:1 | D6:0.5 F#6:0.5 A6:1 F#6:1 | E6:1 D6:1 B5:1 | A5:1 B5:1 D6:1 | F#6:2 E6:1 | A5:0.5 D6:0.5 F#6:1 A6:1 | G6:1 F#6:1 E6:1 | D6:1 B5:1 A5:1 | F#5:2 A5:1 | B5:0.5 D6:0.5 F#6:1 E6:1 | D6:1 B5:1 A5:1 | G5:1 B5:1 D6:1 | D6:3","ch":"Dmaj7 A/C# Bm7 F#m7 Gmaj7 D/F# Em7 A7 Dmaj7 A/C# Bm7 F#m7 Gmaj7 A7 Dmaj7 Dmaj7","mood":"Dulce","style":"rain","line":"Como mirar la lluvia desde una ventana segura, pensando en alguien que convierte cualquier lugar en hogar. Cada nota cae despacio, sin prisa."},{"n":"Hasta que salga el sol","bpm":50,"voice":"sampled-music-box","mel":"G5:1 C6:1 E6:1 | D6:2 C6:1 | G5:1 A5:1 C6:1 | B5:2 G5:1 | C6:1 E6:1 G6:1 | E6:1 D6:1 C6:1 | A5:1 C6:1 D6:1 | E6:2 G6:1 | C6:1 E6:1 G6:1 | A6:2 G6:1 | E6:1 D6:1 C6:1 | G5:2 A5:1 | B5:1 D6:1 G6:1 | F6:1 E6:1 D6:1 | C6:1 D6:1 E6:1 | C6:3","ch":"Cmaj9 G/B Am7 Em/G Fmaj7 C/E Dm7 G7 Cmaj9 G/B Am7 Em/G Fmaj7 Dm7 G7 Cmaj9","mood":"Celestial","style":"sunrise","line":"Que la última nota sea una promesa tranquila: después de la noche vuelve la luz, y yo siempre encontraré el camino hacia ti."}]},NOMBRE="",SIL="data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA";
 const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const Q=new URLSearchParams(location.search);
@@ -91,7 +119,7 @@ if(Q.get("reset"))LS.set("opened","0");
 const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 let opened=parseInt(LS.get("opened"))||0,shown=-99,cur=null;
 const isOp=n=>(opened>>(n-1))&1;
-const now=()=>Q.get("dia")!==null?new Date(2026,11,+Q.get("dia"),12):new Date();
+const now=()=>new Date();
 const dayIdx=d=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,1))/864e5)+1;
 
 /* ---------- sobres (SVG) ---------- */
@@ -136,8 +164,19 @@ function tick(){
 let tt;function toast(m,ms=3200){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),ms)}
 
 /* ---------- carta ---------- */
-const yt=s=>"https://www.youtube.com/results?search_query="+encodeURIComponent(s.q||`${s.t} ${s.a} lullaby instrumental`);
-const songHTML=L=>L.song?`<section class="song"><small>DEDICATORIA</small><h3>${esc(L.song.t)}</h3>${L.song.a?`<p>${esc(L.song.a)}</p>`:""}<button class="cta" id="pl">Escuchar la nana</button><p class="nn" id="nn">${esc(D.nanas[L.nana].n)} · sin voz, hecha para ti</p><a href="${yt(L.song)}" target="_blank" rel="noopener">Buscar su versión de cuna</a></section>`:"";
+const songHTML=L=>L.song?`<section class="music-casket">
+ <div class="casket-ornament"><span>✧</span><span>MELODÍA HECHA PARA TI</span><span>✧</span></div>
+ <div class="casket-note">❧</div>
+ <h3>${esc(D.nanas[L.nana].n)}</h3>
+ <p class="casket-dedication">${esc(D.nanas[L.nana].line)}</p>
+ <button class="casket-play" id="pl"><span class="play-symbol">♪</span><span class="play-label">Escuchar la melodía</span></button>
+ <p class="casket-state" id="nn">Una sola cajita musical · ${esc(D.nanas[L.nana].mood.toLowerCase())}</p>
+ <details class="casket-credits"><summary>Detalles de la composición</summary>
+  <p>Instrumento: cajita musical sampleada · Composición original</p>
+  <p>FluidR3_GM · Frank Wen · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></p>
+  <p>Motor de muestras: <a href="https://github.com/danigb/smplr" target="_blank" rel="noopener">smplr · MIT</a></p>
+ </details>
+</section>`:"";
 function openEnv(n){
  if(n>dayIdx(now())){toast(`Paciencia… este sobre se abre el ${n} de diciembre.`);return}
  const first=!isOp(n),L=D.letters[n-1],o=$("#ov");cur=L;
@@ -149,43 +188,132 @@ function openEnv(n){
 }
 function closeL(){stop();$("#ov").className="";render()}
 
-/* ---------- la nana (sintetizador de caja de música, igual que la app) ---------- */
-const SR=16000,H=[1,2,3,4.15],A=[1,.3,.14,.07],E=[1.7,.9,.5,.2],NN={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
-const midi=s=>{const m=/^([A-G])([#b]?)(\d)$/.exec(s);return(+m[3]+1)*12+NN[m[1]]+(m[2]=="#"?1:m[2]=="b"?-1:0)};
-function mix(out,notes,spb,g){
- const N=out.length;let t=0;
- for(const[m,b]of notes){
-  if(m>=0){const st=Math.floor(t*SR),f0=440*Math.pow(2,(m-69)/12);
-   for(let i=0;i<4;i++){const f=f0*H[i];if(f>SR/2.2)continue;
-    const w=2*Math.PI*f/SR,sw=Math.sin(w),cw=Math.cos(w),dc=Math.exp(-1/(E[i]*SR)),len=Math.min(Math.floor(E[i]*5*SR),N);
-    let a=A[i]*g,s=0,c=1;
-    for(let k=0;k<len;k++){out[(st+k)%N]+=a*s;const ns=c*sw+s*cw;c=c*cw-s*sw;s=ns;a*=dc}}}
-  t+=b*spb}
+/* ---------- motor musical: una sola voz de cajita musical ---------- */
+const AUDIO_ENGINE_URL="https://esm.sh/smplr@1.3.0?bundle";
+const midi=s=>{
+ const m=/^([A-G])([#b]?)(\d)$/.exec(s);
+ if(!m)throw new Error("Nota no válida: "+s);
+ const base={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]];
+ return (+m[3]+1)*12+base+(m[2]==="#"?1:m[2]==="b"?-1:0);
+};
+function scoreNotes(){
+ const result=new Set();
+ for(const song of D.nanas){
+  for(const bar of song.mel.split("|"))for(const token of bar.trim().split(/\s+/)){
+   const name=token.split(":")[0];if(name!=="R")result.add(midi(name));
+  }
+  for(const chordName of song.ch.split(/\s+/)){
+   for(const name of (D.chords[chordName]||"").split(/\s+/)){
+    if(name){const n=midi(name);result.add(n);result.add(n+12);if(n-12>=36)result.add(n-12)}
+   }
+  }
+ }
+ return [...result].filter(n=>n>=36&&n<=108).sort((a,b)=>a-b);
 }
-function build(i){
- const S=D.nanas[i],spb=60/S.bpm;
- const mel=S.mel.split(/[ \n]+/).filter(x=>x&&x!="|").map(x=>{const[a,b]=x.split(":");return[a=="r"?-1:midi(a),parseFloat(b)]});
- const bass=S.ch.split(" ").filter(Boolean).flatMap(c=>D.chords[c].split(" ").map(n=>[midi(n),1]));
- const N=Math.floor(mel.reduce((a,x)=>a+x[1],0)*spb*SR),buf=new Float32Array(N),o=new Float32Array(N);
- mix(buf,mel,spb,1);mix(buf,bass,spb,.5);
- let pk=0;for(let k=0;k<N;k++){const v=buf[k]+.22*buf[(k-5440+N)%N]+.14*buf[(k-8480+N)%N];o[k]=v;if(Math.abs(v)>pk)pk=Math.abs(v)}
- const sc=pk>0?.8/pk:0;for(let k=0;k<N;k++)o[k]*=sc;return o;
+let ctx=null,SM=null,musicBox=null,st="idle",playToken=0,finishTimer=null;
+async function loadInstruments(){
+ if(!SM)SM=await import(AUDIO_ENGINE_URL);
+ if(!musicBox){
+  musicBox=SM.Soundfont(ctx,{
+   instrument:"music_box",kit:"FluidR3_GM",volume:91,pan:0,
+   destination:ctx.destination,velocityCurve:"soft",
+   notesToLoad:{notes:scoreNotes(),fallback:"nearest"}
+  });
+ }
+ await musicBox.ready;
 }
-let ctx,src,un,st="idle";const cache={};
-function setUI(s){st=s;const b=$("#pl"),n=$("#nn");if(!b)return;b.textContent=s=="busy"?"Preparando…":s=="play"?"Detener la nana":"Escuchar la nana";b.disabled=s=="busy";if(n&&cur&&cur.song)n.textContent=D.nanas[cur.nana].n+(s=="play"?" · suena en bucle":" · sin voz, hecha para ti")}
-function stop(){if(src){try{src.stop()}catch(e){}src.disconnect();src=null}if(un)un.pause();setUI("idle")}
-async function play(i){
- const AC=window.AudioContext||window.webkitAudioContext;ctx=ctx||new AC();ctx.resume();
- try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
- un=un||Object.assign(new Audio(SIL),{loop:true});un.play().catch(()=>{});
- setUI("busy");await new Promise(r=>setTimeout(r,40));
- const d=cache[i]||(cache[i]=build(i));if(st!=="busy")return;
- let buf;
- try{buf=ctx.createBuffer(1,d.length,SR);buf.copyToChannel(d,0)}
- catch(e){const r=ctx.sampleRate,n=Math.floor(d.length*r/SR);buf=ctx.createBuffer(1,n,r);const c=buf.getChannelData(0);for(let k=0;k<n;k++){const x=k*SR/r,j=Math.floor(x),f=x-j;c[k]=d[j%d.length]*(1-f)+d[(j+1)%d.length]*f}}
- src=ctx.createBufferSource();src.buffer=buf;src.loop=true;const g=ctx.createGain();g.gain.value=.85;src.connect(g).connect(ctx.destination);src.start();setUI("play");
+function setUI(state){
+ st=state;const b=$("#pl"),n=$("#nn");if(!b)return;
+ b.textContent=state==="busy"?"Preparando la cajita…":state==="play"?"Detener la melodía":"Escuchar la melodía";
+ b.disabled=state==="busy";
+ if(n&&cur&&cur.song){
+  const song=D.nanas[cur.nana];
+  n.textContent=state==="play"?"Una sola cajita musical · "+song.mood.toLowerCase():"Melodía original para cajita musical · "+song.mood.toLowerCase();
+ }
 }
-
+function stop(){
+ playToken++;
+ if(finishTimer){clearTimeout(finishTimer);finishTimer=null}
+ if(musicBox)musicBox.stop();
+ setUI("idle");
+}
+function boxNote(note,when,duration,velocity){
+ musicBox.start({note,time:when,duration,velocity,ampRelease:.75});
+}
+function arrangeBoxBar(song,bar,chordName,at,beat){
+ const chord=(D.chords[chordName]||"").split(/\s+/).map(midi).sort((a,b)=>a-b);
+ if(chord.length<3)throw new Error("Falta el acorde "+chordName);
+ const low=chord[0],middle=chord[1],top=chord[chord.length-2],high=chord[chord.length-1];
+ const place=n=>{while(n<48)n+=12;while(n>76)n-=12;return n};
+ const tones=[place(low),place(middle),place(top),place(high)];
+ const phrase=[1,.88,.96,.82][bar%4];
+ const play=(n,offset,dur,vel)=>boxNote(n,at+offset*beat,dur*beat,Math.max(12,Math.round(vel*phrase)));
+ if(song.style==="sweet"){
+  play(tones[0],0,1.6,24);play(tones[1],.74,.62,18);play(tones[2],1.48,.62,21);
+  if(bar%2===0)play(tones[3]+12,2.24,.55,17);
+ }else if(song.style==="nostalgic"){
+  play(tones[0],0,2.7,22);play(tones[2],.9,1.25,17);
+  if(bar%2===1)play(tones[3],2.05,.72,16);
+ }else if(song.style==="minor"){
+  play(tones[0],0,2.75,23);play(tones[1],.62,1.2,17);play(tones[2],1.72,.86,16);
+ }else if(song.style==="celestial"){
+  play(tones[0],0,2.65,17);play(tones[2]+12,.58,1.7,16);play(tones[3]+12,1.62,1.1,14);
+ }else if(song.style==="rain"){
+  play(tones[0],0,1.6,20);
+  const flow=[tones[1],tones[3],tones[2],tones[3]+12];
+  for(let q=0;q<4;q++)play(flow[q],q*.72+.08,.52,15+(q%2)*2);
+ }else{
+  play(tones[0],0,2.65,18);
+  const climb=[tones[1],tones[2],tones[3],tones[3]+12];
+  for(let q=0;q<4;q++)play(climb[q],.38+q*.62,.7,14+q*2);
+ }
+}
+function scheduleSong(index,token){
+ const song=D.nanas[index],bars=song.mel.split("|").map(x=>x.trim()).filter(Boolean),chords=song.ch.split(/\s+/);
+ if(bars.length!==16||chords.length!==16)throw new Error("La partitura debe tener dieciséis compases.");
+ const baseBeat=60/song.bpm,groove=[1.006,.994,1.011,.989],starts=[];let elapsed=0;
+ for(let b=0;b<bars.length;b++){starts.push(elapsed);elapsed+=baseBeat*3*groove[b%4]}
+ const t0=ctx.currentTime+.2;
+ for(let bar=0;bar<bars.length;bar++){
+  if(token!==playToken)return;
+  const beat=baseBeat*groove[bar%4],at=t0+starts[bar];
+  arrangeBoxBar(song,bar,chords[bar],at,beat);
+  let cursor=0,noteIndex=0;
+  for(const noteText of bars[bar].split(/\s+/)){
+   if(!noteText)continue;
+   const [name,durationText]=noteText.split(":"),beats=Number(durationText);
+   if(!Number.isFinite(beats)||beats<=0)throw new Error("Duración musical inválida.");
+   if(name!=="R"){
+    const micro=Math.sin((bar+1)*1.37+noteIndex*2.11)*.012;
+    const phrasePush=bar%4===3?.014:bar%4===0?-.008:0;
+    const when=at+cursor*beat+micro+phrasePush,arc=Math.sin((bar/15)*Math.PI),phrase=[1,.92,1.06,.88][bar%4];
+    const base=song.style==="celestial"?67:song.style==="nostalgic"||song.style==="minor"?62:70;
+    const velocity=Math.max(40,Math.min(86,Math.round(base*phrase+arc*5-(bar>12?(bar-12)*2:0))));
+    boxNote(midi(name),when,Math.max(.34,beats*beat*(beats>=1.8?1.04:.9)),velocity);
+   }
+   cursor+=beats;noteIndex++;
+  }
+  if(Math.abs(cursor-3)>.001)throw new Error("Un compás no completa tres pulsos en "+song.n);
+ }
+ return elapsed;
+}
+async function play(index){
+ const token=++playToken;
+ if(finishTimer){clearTimeout(finishTimer);finishTimer=null}
+ setUI("busy");
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)throw new Error("Este navegador no permite reproducir audio.");
+  ctx=ctx||new AC();await ctx.resume();await loadInstruments();
+  if(token!==playToken)return;
+  const seconds=scheduleSong(index,token);if(token!==playToken)return;
+  setUI("play");
+  finishTimer=setTimeout(()=>{if(token===playToken){finishTimer=null;setUI("idle")}},Math.ceil((seconds+2.8)*1000));
+ }catch(error){
+  console.error("Diciembre Love music box:",error);
+  if(token===playToken){setUI("idle");toast("No se pudo cargar la cajita musical. Comprueba tu conexión e inténtalo de nuevo.")}
+ }
+}
 /* ---------- eventos ---------- */
 $("#ls").addEventListener("click",e=>{const li=e.target.closest("li");if(li)openEnv(+li.dataset.n)});
 $("#let").addEventListener("click",e=>{const id=e.target.id;if(id=="x")closeL();else if(id=="pl"){if(st=="idle")play(cur.nana);else stop()}});
