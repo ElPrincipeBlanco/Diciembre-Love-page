@@ -1,0 +1,20 @@
+{
+  "name": "Diciembre Love",
+  "short_name": "Diciembre Love",
+  "description": "Un sobre cada día, durante treinta y un días",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070618",
+  "theme_color": "#070618",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
