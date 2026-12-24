@@ -91,6 +91,12 @@ hr{border:0;height:1px;margin:18px 0;background:linear-gradient(90deg,transparen
  .casket-dedication{font-size:13px;line-height:1.55}
  .casket-play{min-height:49px;font-size:16px}
 }
+.tree-open{display:block;width:100%;min-height:51px;margin-top:18px;padding:12px 17px;border:1px solid #B98530;border-radius:30px;background:linear-gradient(135deg,#2a1240,#4a1c4e);color:#F6DCA4;font:italic 400 18px var(--serif);cursor:pointer}
+body.enarbol>:not(#tree){visibility:hidden}
+body.enarbol>:not(#tree),body.enarbol>:not(#tree) *{animation-play-state:paused!important}
+#tree{position:fixed;inset:0;z-index:20;background:#01010a}
+#tree iframe{width:100%;height:100%;border:0;display:block}
+#tree button{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:10px;padding:7px 14px;border-radius:30px;border:1px solid rgba(246,220,164,.5);background:rgba(10,6,24,.75);color:#F6DCA4;font:15px var(--serif);cursor:pointer}
 </style></head>
 <body>
 <div id="sky"></div>
@@ -177,11 +183,23 @@ const songHTML=L=>L.song?`<section class="music-casket">
   <p>Motor de muestras: <a href="https://github.com/danigb/smplr" target="_blank" rel="noopener">smplr · MIT</a></p>
  </details>
 </section>`:"";
+/* ---------- el cerezo (días 24 y 25) ---------- */
+const treeHTML=n=>n===24||n===25?`<button class="tree-open" id="tr">✿ ${n===24?"Tu cerezo de Nochebuena":"Tu cerezo de Navidad"}</button>`:"";
+let curDay=0;
+function openTree(){
+ stop();closeTree();
+ const w=document.createElement("div");w.id="tree";
+ const f=document.createElement("iframe");f.title="Cerezo en invierno";f.allow="autoplay; screen-wake-lock";
+ f.src="cerezo.html?v=5";
+ const x=document.createElement("button");x.textContent="← Volver";x.onclick=closeTree;
+ w.append(f,x);document.body.append(w);document.body.classList.add("enarbol");
+}
+function closeTree(){$("#tree")?.remove();document.body.classList.remove("enarbol")}
 function openEnv(n){
  if(n>dayIdx(now())){toast(`Paciencia… este sobre se abre el ${n} de diciembre.`);return}
- const first=!isOp(n),L=D.letters[n-1],o=$("#ov");cur=L;
+ const first=!isOp(n),L=D.letters[n-1],o=$("#ov");cur=L;curDay=n;
  $("#env").innerHTML=env(n,"a","e");
- $("#let").innerHTML=`<p class="k">Día ${n}  ·  ${esc(L.k)}</p><h2>${esc(L.t)}</h2><div class="b">${L.b.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div>${songHTML(L)}<hr><p class="sg">— El Príncipe Blanco</p><button class="cta" id="x">Guardar en el corazón</button>`;
+ $("#let").innerHTML=`<p class="k">Día ${n}  ·  ${esc(L.k)}</p><h2>${esc(L.t)}</h2><div class="b">${L.b.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div>${songHTML(L)}${treeHTML(n)}<hr><p class="sg">— El Príncipe Blanco</p><button class="cta" id="x">Guardar en el corazón</button>`;
  $("#let").scrollTop=0;o.className="on"+(first?"":" quick");
  requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add("go")));
  if(first){opened|=1<<(n-1);LS.set("opened",opened)}
@@ -316,9 +334,9 @@ async function play(index){
 }
 /* ---------- eventos ---------- */
 $("#ls").addEventListener("click",e=>{const li=e.target.closest("li");if(li)openEnv(+li.dataset.n)});
-$("#let").addEventListener("click",e=>{const id=e.target.id;if(id=="x")closeL();else if(id=="pl"){if(st=="idle")play(cur.nana);else stop()}});
+$("#let").addEventListener("click",e=>{const id=e.target.id;if(id=="x")closeL();else if(id=="tr")openTree();else if(id=="pl"){if(st=="idle")play(cur.nana);else stop()}});
 $("#ov").addEventListener("click",e=>{if(e.target.id=="ov")closeL()});
-document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("#ov").classList.contains("on"))closeL()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"){if($("#tree"))closeTree();else if($("#ov").classList.contains("on"))closeL()}});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
 
 /* ---------- decoración ---------- */
