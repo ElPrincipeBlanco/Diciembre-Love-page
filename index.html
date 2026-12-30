@@ -170,14 +170,7 @@ function tick(){
 let tt;function toast(m,ms=3200){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),ms)}
 
 /* ---------- carta ---------- */
-const songHTML=L=>L===D.letters[29]?`<section class="music-casket">
-<div class="casket-ornament"><span>✧</span><span>UNA CANCIÓN PARA TI</span><span>✧</span></div>
-<div class="casket-note">❧</div><h3>Una forma de estar</h3>
-<p class="casket-dedication">Para ti, mi amor. Con todo lo que siento.</p>
-<audio controls playsinline preload="metadata" style="width:100%;margin:12px 0" src="https://raw.githubusercontent.com/ElPrincipeBlanco/Diciembre-Love-page-dislocked/main/una-forma-de-estar.mp3" type="audio/mpeg"></audio>
-<p class="casket-dedication"><a href="https://raw.githubusercontent.com/ElPrincipeBlanco/Diciembre-Love-page-dislocked/main/una-forma-de-estar.mp3" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Abrir la canción en otra pestaña</a></p>
-<p class="casket-dedication">Una pequeña confesión del Príncipe Blanco: todavía no sé cantar como quisiera, así que dejé que otra voz llevara esta canción hasta ti. Pero la letra, cada palabra y todo lo que siento por ti nacieron de mí. Si escuchas con atención, amor mío, quizá puedas encontrarme entre sus versos.</p>
-L.song?`<section class="music-casket">
+const songHTML=L=>L.song?`<section class="music-casket">
  <div class="casket-ornament"><span>✧</span><span>MELODÍA HECHA PARA TI</span><span>✧</span></div>
  <div class="casket-note">❧</div>
  <h3>${esc(D.nanas[L.nana].n)}</h3>
