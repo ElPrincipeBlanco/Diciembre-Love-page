@@ -170,6 +170,7 @@ function tick(){
 let tt;function toast(m,ms=3200){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),ms)}
 
 /* ---------- carta ---------- */
+const day30Song=L=>L===D.letters[29]?`<section class="music-casket"><div class="casket-ornament"><span>✧</span><span>UNA CANCIÓN PARA TI</span><span>✧</span></div><div class="casket-note">❧</div><h3>Una forma de estar</h3><p class="casket-dedication">Para ti, mi amor. Con todo lo que siento.</p><audio controls playsinline preload="none" style="width:100%;margin:12px 0" src="https://raw.githubusercontent.com/ElPrincipeBlanco/Diciembre-Love-page-dislocked/main/una-forma-de-estar.mp3"></audio><p class="casket-dedication"><a href="https://raw.githubusercontent.com/ElPrincipeBlanco/Diciembre-Love-page-dislocked/main/una-forma-de-estar.mp3" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Abrir la canción</a></p><p class="casket-dedication">Una pequeña confesión del Príncipe Blanco: todavía no sé cantar como quisiera, así que dejé que otra voz llevara esta canción hasta ti. Pero la letra, cada palabra y todo lo que siento por ti nacieron de mí. Si escuchas con atención, amor mío, quizá puedas encontrarme entre sus versos.</p></section>`:"";
 const songHTML=L=>L.song?`<section class="music-casket">
  <div class="casket-ornament"><span>✧</span><span>MELODÍA HECHA PARA TI</span><span>✧</span></div>
  <div class="casket-note">❧</div>
@@ -208,7 +209,7 @@ function openEnv(n){
  if(n>dayIdx(now())){toast(`Paciencia… este sobre se abre el ${n} de diciembre.`);return}
  const first=!isOp(n),L=D.letters[n-1],o=$("#ov");cur=L;curDay=n;
  $("#env").innerHTML=env(n,"a","e");
- $("#let").innerHTML=`<p class="k">Día ${n}  ·  ${esc(L.k)}</p><h2>${esc(L.t)}</h2><div class="b">${L.b.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div>${songHTML(L)}${treeHTML(n)}${snowHTML(n)}<hr><p class="sg">— El Príncipe Blanco</p><button class="cta" id="x">Guardar en el corazón</button>`;
+ $("#let").innerHTML=`<p class="k">Día ${n}  ·  ${esc(L.k)}</p><h2>${esc(L.t)}</h2><div class="b">${L.b.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div>${songHTML(L)}${day30Song(L)}${treeHTML(n)}${snowHTML(n)}<hr><p class="sg">— El Príncipe Blanco</p><button class="cta" id="x">Guardar en el corazón</button>`;
  $("#let").scrollTop=0;o.className="on"+(first?"":" quick");
  requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add("go")));
  if(first){opened|=1<<(n-1);LS.set("opened",opened)}
