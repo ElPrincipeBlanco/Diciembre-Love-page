@@ -1,4 +1,4 @@
-const CACHE='diciembre-love-wife-release-v16';
+const CACHE='diciembre-love-wife-release-v17';
 const FILES=['./','index.html','cerezo.html','ultima-nevada.html','manifest.webmanifest','icons/icon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
