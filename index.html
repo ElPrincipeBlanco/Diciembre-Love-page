@@ -153,7 +153,7 @@ function render(){
  shown=t;
  $("#bar").style.width=oc/31*100+"%";
  $("#cnt").textContent=oc+" de 31 sobres abiertos";
- $("#ls").innerHTML=Array.from({length:31},(_,i)=>{const n=i+1,s=n===31&&t===30?"a":n>t?"l":isOp(n)?"o":"a";return `<li class="${s}" data-n="${n}" role="button" aria-label="Sobre ${n}">${env(n,s)}</li>`}).join("");
+ $("#ls").innerHTML=Array.from({length:31},(_,i)=>{const n=i+1,s=n>t?"l":isOp(n)?"o":"a";return `<li class="${s}" data-n="${n}" role="button" aria-label="Sobre ${n}">${env(n,s)}</li>`}).join("");
  let lab,cd=false;
  if(t<1){lab="Tu primer sobre se abre en";cd=true}
  else if(oc>=31)lab="Abriste los treinta y un sobres. Gracias por cada día.";
@@ -214,8 +214,8 @@ function showFinalGate(){
  $("#let").scrollTop=0;o.className="on quick";requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add("go")));tick();
 }
 function openEnv(n){
- if(n===31&&now()<finalUnlock()&&dayIdx(now())>=30){showFinalGate();return}
- if(n>dayIdx(now())){toast(n===31?"El último sobre se abrirá a medianoche, al comenzar el 1 de enero.":`Paciencia… este sobre se abre el ${n} de diciembre.`);return}
+ if(n===31&&now()<finalUnlock()){toast("El último sobre estará disponible a las 00:00 del 31 de diciembre.");return}
+ if(n>dayIdx(now())){toast(n===31?"El último sobre se abrirá a las 00:00 del 31 de diciembre.":`Paciencia… este sobre se abre el ${n} de diciembre.`);return}
  const first=!isOp(n),L=D.letters[n-1],o=$("#ov");cur=L;curDay=n;
  $("#env").innerHTML=env(n,"a","e");
  $("#let").innerHTML=`<p class="k">Día ${n}  ·  ${esc(L.k)}</p><h2>${esc(L.t)}</h2><div class="b">${L.b.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div>${songHTML(L)}${day30Song(L)}${treeHTML(n)}${snowHTML(n)}<hr><p class="sg">— El Príncipe Blanco</p><button class="cta" id="x">Guardar en el corazón</button>`;
