@@ -97,6 +97,7 @@ body.enarbol>:not(#tree),body.enarbol>:not(#tree) *{animation-play-state:paused!
 #tree{position:fixed;inset:0;z-index:20;background:#01010a}
 #tree iframe{width:100%;height:100%;border:0;display:block}
 #tree button{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:10px;padding:7px 14px;border-radius:30px;border:1px solid rgba(246,220,164,.5);background:rgba(10,6,24,.75);color:#F6DCA4;font:15px var(--serif);cursor:pointer}
+.gift-btn,.gift-test{display:block;margin:14px auto;padding:12px 22px;border-radius:24px;border:1px solid #d7a45f;background:#32142b;color:#f6dca4;font:inherit;cursor:pointer}.gift-btn:disabled{opacity:.5;cursor:not-allowed}.gift-test{font-size:.85em;background:transparent;border-style:dashed}.gift-btn[hidden],.gift-test[hidden],#gift-content[hidden]{display:none}#gift-content{padding:16px;color:#f6dca4;border-top:1px solid #d7a45f}
 </style></head>
 <body>
 <div id="sky"></div>
@@ -167,7 +168,7 @@ function updateNewYear(){
  const el=$("#new-year-clock");if(!el)return;
  const target=new Date(2027,0,1,0,0,0),s=Math.max(0,Math.ceil((target-now())/1000)),p=n=>String(n).padStart(2,"0");
  el.textContent=(s>=86400?Math.floor(s/86400)+" d ":"")+p(Math.floor(s%86400/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60);
- if(s===0)$("#new-year-label").textContent="Feliz Año Nuevo, amor mío. Ya estamos en 2027.";
+ const b=$("#gift-open");if(b&&s===0){b.disabled=false;b.textContent="🎁 Abrir el regalo";$("#new-year-label").textContent="El regalo ya está disponible."}
 }
 function tick(){
  updateNewYear();
@@ -220,7 +221,7 @@ function openEnv(n){
  if(n>dayIdx(now())){toast(n===31?"El último sobre se abrirá a las 00:00 del 31 de diciembre.":`Paciencia… este sobre se abre el ${n} de diciembre.`);return}
  const first=!isOp(n),L=D.letters[n-1],o=$("#ov");cur=L;curDay=n;
  $("#env").innerHTML=env(n,"a","e");
- $("#let").innerHTML=`<p class="k">Día ${n}  ·  ${esc(L.k)}</p><h2>${esc(L.t)}</h2><div class="b">${L.b.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div>${n===31?`<section class="music-casket" style="text-align:center"><div class="casket-ornament"><span>✧</span><span>HACIA EL NUEVO AÑO</span><span>✧</span></div><h3>La última medianoche</h3><p id="new-year-clock" style="font:italic 32px Georgia,serif;color:#F6DCA4;font-variant-numeric:tabular-nums"></p><p id="new-year-label" class="casket-dedication">Cuenta regresiva hasta las 00:00 del 1 de enero de 2027.</p></section>`:""}${songHTML(L)}${day30Song(L)}${treeHTML(n)}${snowHTML(n)}<hr><p class="sg">— El Príncipe Blanco</p><button class="cta" id="x">Guardar en el corazón</button>`;
+ $("#let").innerHTML=`<p class="k">Día ${n}  ·  ${esc(L.k)}</p><h2>${esc(L.t)}</h2><div class="b">${L.b.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div>${n===31?`<section class="music-casket" style="text-align:center"><div class="casket-ornament"><span>✧</span><span>HACIA EL NUEVO AÑO</span><span>✧</span></div><h3>La última medianoche</h3><p id="new-year-clock" style="font:italic 32px Georgia,serif;color:#F6DCA4;font-variant-numeric:tabular-nums"></p><p id="new-year-label" class="casket-dedication">Cuenta regresiva hasta las 00:00 del 1 de enero de 2027.</p><button type="button" class="gift-btn" id="gift-open" disabled>🔒 Abrir el regalo</button><div id="gift-content" hidden><h3>Para ti, amor mío</h3><p>Esto no termina aquí. Feliz Año Nuevo, mi amor. Gracias por compartir otro año conmigo.</p></div></section>`:""}${songHTML(L)}${day30Song(L)}${treeHTML(n)}${snowHTML(n)}<hr><p class="sg">— El Príncipe Blanco</p><button class="cta" id="x">Guardar en el corazón</button>`;
  $("#let").scrollTop=0;o.className="on"+(first?"":" quick");
  requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add("go")));
  if(n===31)updateNewYear();
@@ -373,6 +374,6 @@ if(NOMBRE)$("#para").textContent="para "+NOMBRE;
 garland();addEventListener("resize",garland);
 render();setInterval(tick,1000);
 {const t=Math.min(dayIdx(now()),31),el=t>=1&&$(`li[data-n="${t}"]`);if(el)scrollTo(0,el.getBoundingClientRect().top+scrollY-150)}
-try{if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js?v=21",{updateViaCache:"none"}).catch(()=>{})}catch(e){}
+try{if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js?v=25",{updateViaCache:"none"}).catch(()=>{})}catch(e){}
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!LS.get("hint")){LS.set("hint","1");setTimeout(()=>toast("Para tenerla como app: toca Compartir y luego «Añadir a pantalla de inicio»",9000),1500)}
 </script></body></html>
