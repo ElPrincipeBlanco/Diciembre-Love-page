@@ -1,8 +1,5 @@
-const CACHE='diciembre-love-wife-release-v21';
-const FILES=['./','index.html','cerezo.html','ultima-nevada.html','manifest.webmanifest','icons/icon.svg'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('diciembre-love-wife-release-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{
- if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;
- e.respondWith(fetch(e.request,{cache:'no-store'}).then(async r=>{if(r.ok){const c=await caches.open(CACHE);await c.put(e.request,r.clone())}return r}).catch(async()=>{const c=await caches.open(CACHE);return (await c.match(e.request,{ignoreSearch:true}))||(e.request.mode==='navigate'?await c.match('index.html'):Response.error())}));
-});
+const CACHE='diciembre-love-wife-release-v30';
+const FILES=['./','index.html','cerezo.html','ultima-nevada.html','manifest.webmanifest','icons/icon.svg','recuerdo/index.html','recuerdo/config.js','recuerdo/escena.js','recuerdo/navidad.js','recuerdo/magia.js','recuerdo/detalles.js','recuerdo/paisaje.js','recuerdo/cuento.js','recuerdo/estilos.css','recuerdo/navidad.css'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('diciembre-love-regalos-test-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return; if(e.request.headers.has('range') || new URL(e.request.url).pathname.endsWith('.mp3'))return;e.respondWith(fetch(e.request.url,{cache:'no-cache'}).then(r=>{const c=r.clone();if(r.ok)caches.open(CACHE).then(x=>x.put(e.request,c)).catch(()=>{});return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||(e.request.mode==='navigate'?caches.match('index.html'):Response.error()))))});

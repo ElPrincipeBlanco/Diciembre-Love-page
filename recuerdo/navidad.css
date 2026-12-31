@@ -1,0 +1,76 @@
+body{background:radial-gradient(circle at 50% 8%,#f6d28a38,transparent 38%),radial-gradient(90% 70% at 100% 100%,#6b0f2590,transparent 70%),radial-gradient(80% 60% at 0 80%,#0f4a3670,transparent),linear-gradient(#050a24,#101f48 55%,#1a0b1f)}
+.ramo{position:fixed;z-index:3;width:min(52vmin,340px);pointer-events:none;filter:drop-shadow(0 8px 12px #0009);animation:brotar 2.4s cubic-bezier(.2,1.4,.4,1) both,mecer 7s 2.4s ease-in-out infinite alternate}
+.r1{top:-12px;left:-12px;transform-origin:0 0}
+.r2{bottom:-12px;right:-12px;rotate:180deg;animation-delay:.3s,2.7s}
+.r3{top:-10px;right:-10px;width:min(40vmin,260px);transform:scaleX(-1);animation:none}
+@keyframes brotar{from{opacity:0;scale:0}}
+@keyframes mecer{to{transform:rotate(3deg) scale(1.03)}}
+.luces{position:fixed;z-index:3;top:0;left:0;right:0;height:50px;pointer-events:none}
+.luces i{position:absolute;width:8px;height:12px;border-radius:50%;background:#ffe3a0;box-shadow:0 0 10px 4px #ffbd55aa;animation:titilar 2.6s ease-in-out infinite alternate}
+@keyframes titilar{to{opacity:.25}}
+.copo{position:fixed;z-index:4;top:-10px;width:var(--t);height:var(--t);border-radius:50%;background:radial-gradient(#fff,#fff0 70%);pointer-events:none;animation:nevar linear infinite}
+@keyframes nevar{to{translate:40px 105vh}}
+.petalo{position:fixed;z-index:7;left:50%;top:50%;width:14px;height:22px;border-radius:100% 0;background:linear-gradient(135deg,#f0606f,#80091f);pointer-events:none}
+.petalo.oro{width:8px;height:8px;background:#ffe09a;box-shadow:0 0 12px 3px #ffc457}
+
+#regalo{position:fixed;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:6vh;pointer-events:none}
+.luna{position:relative;width:min(34vw,18vh);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff6da 60%,#f1d491);box-shadow:0 0 60px 18px #f8d98a55}
+.luna::before{content:"";position:absolute;inset:6%;border-radius:50%;background:repeating-conic-gradient(from -1deg,#6b4a1c 0 2deg,transparent 2deg 30deg);mask:radial-gradient(transparent 62%,#000 63%)}
+.luna i{position:absolute;left:calc(50% - 1.5px);bottom:50%;width:3px;height:34%;border-radius:3px;background:#4a2c12;transform-origin:bottom;animation:hora 4s ease-out both}
+.luna .hora{height:23%;width:4px;--g:-60deg}
+@keyframes hora{from{rotate:var(--g,-720deg)}}
+.caja{position:relative;width:min(58vw,30vh);aspect-ratio:1.15;pointer-events:auto;animation:latir 3s ease-in-out infinite;filter:drop-shadow(0 25px 25px #000a)}
+@keyframes latir{50%{translate:0 -10px}}
+.caja i,.tapa{position:absolute}
+.base,.tapa{background:linear-gradient(90deg,transparent 43%,#a87a2c 43%,#f7dc99 50%,#a87a2c 57%,transparent 57%),linear-gradient(110deg,#c51f3a,#5c0819)}
+.base{inset:32% 5% 0;border-radius:4px}
+.tapa{left:0;right:0;top:19%;height:20%;border-radius:5px;box-shadow:0 7px 10px #0007;transition:translate 1.3s cubic-bezier(.3,-.4,.4,1),rotate 1.3s,opacity 1s .5s}
+.tapa svg{position:absolute;bottom:80%;left:10%;width:80%;overflow:visible}
+.rayo{left:10%;right:10%;bottom:60%;height:120vh;background:linear-gradient(transparent,#ffe7a8cc);clip-path:polygon(0 0,100% 0,70% 100%,30% 100%);opacity:0;transition:opacity .6s}
+#regalo.abre{animation:adios 1s 1.4s forwards}
+.abre .tapa{translate:30% -180%;rotate:28deg;opacity:0}
+.abre .rayo{opacity:1}
+.abre .caja,.abre .caja *{pointer-events:none}
+@keyframes adios{to{opacity:0;scale:1.25}}
+body[data-fase=inicio] .foto{opacity:0!important}
+body[data-fase=inicio] #inicio{top:auto;bottom:7%;translate:-50% 0;z-index:6}
+
+.marco{padding:3.5%;background:linear-gradient(135deg,#8f6a28,#f8e2a6 30%,#b48a3c 55%,#fff0c0 75%,#8f6a28);box-shadow:0 30px 60px #000a,inset 0 0 0 2px #fff6}
+.frente .marco{box-shadow:0 30px 70px #000b,0 0 55px #ffcb6a77}
+.frente .imagen{filter:none}
+.imagen{transition:filter 2.5s}
+.flor{position:absolute;width:34%;right:-11%;bottom:-9%;filter:drop-shadow(0 6px 8px #0008);animation:girar 8s ease-in-out infinite alternate}
+@keyframes girar{to{rotate:25deg;scale:1.08}}
+.marca{width:55%}
+
+#sobre .dorso,#sobre .bolsillo,#sobre .solapa{background:var(--grano),linear-gradient(160deg,#c3203c,#6a0a1e)}
+#sobre .solapa{background:var(--grano),linear-gradient(#d62b47,#870f28);filter:drop-shadow(0 3px 0 #e9c678)}
+#sobre .cinta{background:linear-gradient(90deg,#9a7128,#ffe7a8 50%,#9a7128)}
+#sobre .sello{background:radial-gradient(circle,transparent 27%,#fff0b8 29% 32%,#8a6220 34% 40%,transparent 43%),radial-gradient(circle at 34% 28%,#fff1bd,#d3a548 50%,#80591a)}
+#sobre .adorno{position:absolute;z-index:6;left:-9%;top:-16%;width:44%;pointer-events:none;transition:opacity 1s}
+#sobre.abierto .adorno{opacity:.35}
+body[data-fase=sobre] #sobre,body[data-fase=fin] #sobre{animation:flota 4s ease-in-out infinite alternate;filter:drop-shadow(0 30px 30px #000b) drop-shadow(0 0 35px #ffca6b66)}
+@keyframes flota{to{transform:translateY(-14px) rotate(1.5deg)}}
+.pista{position:fixed;z-index:4;width:100%;bottom:19%;text-align:center;font-style:italic;font-size:1.2rem;pointer-events:none;opacity:0;transition:opacity 1s}
+body[data-fase=sobre] .pista{opacity:1;transition-delay:2.4s}
+
+#carta{background:var(--grano),linear-gradient(#fff8e6,#efdfbb);outline:2px double #a87a2c;box-shadow:0 0 0 5px #8c1028,0 0 0 7px #e9c678,0 0 80px #ffca6b55,0 40px 90px #000b}
+#carta h1{color:#8c1028}
+.sello-flor{display:block;width:74px;height:74px;margin:-12px auto 8px;flex:none}
+@media(prefers-reduced-motion:reduce){.copo{display:none}.ramo,.caja,.flor,#sobre{animation:none!important}}
+body[data-fase=sobre] #voz{left:50%;right:auto;translate:-50% 0;bottom:calc(20px + env(safe-area-inset-bottom));z-index:9;width:min(92vw,420px);display:grid;grid-template-columns:56px 1fr;gap:5px 14px;align-items:center;padding:14px 18px;text-align:left;border-radius:22px;background:#0b1336f5;border:2px solid #f7dc99;box-shadow:0 12px 40px #000c,0 0 24px #ffca6b66;color:#fff3d6;font-style:normal;font-size:1rem;line-height:1.3}
+#voz canvas{display:none}
+#voz .boton{grid-row:1/4;width:56px;height:56px;border-radius:50%;background:#f7dc99;position:relative}
+#voz .boton::after{content:"";position:absolute;left:22px;top:18px;width:17px;height:20px;background:#2a1530;clip-path:polygon(0 0,100% 50%,0 100%)}
+#voz.sonando .boton::after{left:19px;width:18px;clip-path:none;background:linear-gradient(90deg,#2a1530 6px,transparent 6px 12px,#2a1530 12px)}
+#voz .barra{display:block;height:8px;border-radius:8px;background:#fff3;overflow:hidden}
+#voz .barra i{display:block;height:100%;width:0;background:#ffd27a}
+#voz em{font-size:.85rem;font-style:normal;font-variant-numeric:tabular-nums}
+#voz small{grid-column:1/-1;text-align:center;font-size:.95rem;color:#ffd27a;padding-top:4px}
+body:is([data-fase=sobre],[data-fase=abriendo],[data-fase=carta]) #sobre{top:40%}
+body[data-fase=sobre] svg#constelacion{top:40%}
+body[data-fase=sobre] :is(#mando,.pista){display:none}
+@media(max-height:500px){body:is([data-fase=sobre],[data-fase=abriendo],[data-fase=carta]) #sobre{top:33%;width:min(54vh,300px)}body[data-fase=sobre] #voz{bottom:6px;padding:6px 14px}}
+body[data-voz=pendiente] .pista{opacity:0!important}
+body[data-fase=sobre][data-voz=pendiente] #sobre .sello{animation:none}
+@media(pointer:coarse){.marco,.aurora,.luna,.r1,.r2{animation:none!important}.estrella:nth-of-type(2n){display:none}}

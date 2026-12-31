@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Un regalo a medianoche</title>
+<meta name="claude:search" content="Un regalo navideño interactivo a medianoche. Se abre una caja, flotan fotografías con marcos dorados y un sobre guarda una carta, entre flores de nochebuena, pinos, nieve, una canción en bucle y un mensaje de voz. Se toca o desliza para avanzar.">
+<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="navidad.css">
+</head>
+<body data-fase="inicio">
+<canvas id="polvo"></canvas>
+<main id="escena">
+  <div id="fotos"></div>
+  <button id="sobre" aria-label="Abrir el sobre">
+    <i class="dorso"></i><i class="pliego"></i><i class="bolsillo"></i><i class="solapa"></i>
+    <i class="cinta"></i><i class="sello a"></i><i class="sello b"></i>
+  </button>
+</main>
+<article id="carta" aria-hidden="true">
+  <h1></h1><div></div><p class="firma"></p>
+  <button id="cerrar">Guardar la carta</button>
+</article>
+<button id="inicio">Abrir el regalo</button>
+<button id="voz" hidden><canvas width="200" height="100"></canvas><b class="boton"></b><span>Toca para escuchar mi mensaje</span><i class="barra"><i></i></i><em></em><small>El sobre se abre cuando termine</small></button>
+<div id="mando" hidden>
+  <button id="pausa" aria-label="Pausar la música"></button>
+  <input id="volumen" type="range" min="0" max="1" step="0.01" aria-label="Volumen de la música">
+</div>
+<script src="config.js"></script>
+<script src="escena.js"></script>
+<script src="navidad.js"></script>
+<script src="magia.js"></script>
+<script src="detalles.js"></script>
+<script src="paisaje.js"></script>
+<script src="cuento.js"></script>
+</body>
+</html>
