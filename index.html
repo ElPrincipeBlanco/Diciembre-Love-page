@@ -127,6 +127,7 @@ let opened=parseInt(LS.get("opened"))||0,shown=-99,cur=null;
 const isOp=n=>(opened>>(n-1))&1;
 const now=()=>new Date();
 const finalUnlock=()=>new Date(2026,11,31,0,0,0);
+const canOpen=n=>n===31?now()>=finalUnlock():n<=dayIdx(now());
 const dayIdx=d=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,1))/864e5)+1;
 
 /* ---------- sobres (SVG) ---------- */
@@ -153,7 +154,7 @@ function render(){
  shown=t;
  $("#bar").style.width=oc/31*100+"%";
  $("#cnt").textContent=oc+" de 31 sobres abiertos";
- $("#ls").innerHTML=Array.from({length:31},(_,i)=>{const n=i+1,s=n>t?"l":isOp(n)?"o":"a";return `<li class="${s}" data-n="${n}" role="button" aria-label="Sobre ${n}">${env(n,s)}</li>`}).join("");
+ $("#ls").innerHTML=Array.from({length:31},(_,i)=>{const n=i+1,s=!canOpen(n)?"l":isOp(n)?"o":"a";return `<li class="${s}" data-n="${n}" role="button" aria-label="Sobre ${n}">${env(n,s)}</li>`}).join("");
  let lab,cd=false;
  if(t<1){lab="Tu primer sobre se abre en";cd=true}
  else if(oc>=31)lab="Abriste los treinta y un sobres. Gracias por cada día.";
@@ -207,12 +208,6 @@ function openSnow(){
  w.append(f,x);document.body.append(w);document.body.classList.add("enarbol");
 }
 function closeTree(){$("#tree")?.remove();document.body.classList.remove("enarbol")}
-function showFinalGate(){
- const o=$("#ov");cur=null;curDay=31;
- $("#env").innerHTML=env(31,"a","e");
- $("#let").innerHTML=`<p class="k">Día 31 · El último sobre</p><h2>La espera de medianoche</h2><div class="b"><p>Amor mío, el último regalo de diciembre llegará cuando el reloj marque las doce.</p></div><section class="music-casket" style="text-align:center"><div class="casket-ornament"><span>✧</span><span>CUENTA REGRESIVA</span><span>✧</span></div><p id="final-clock" style="font:italic 32px Georgia,serif;color:#F6DCA4;font-variant-numeric:tabular-nums" aria-live="off"></p><button class="casket-play" id="final-reveal" disabled style="opacity:.55;cursor:not-allowed">🔒 Abrir el último regalo</button><p class="casket-dedication">Disponible a las 00:00 del 31 de diciembre.</p></section><hr><button class="cta" id="x">Volver a los sobres</button>`;
- $("#let").scrollTop=0;o.className="on quick";requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add("go")));tick();
-}
 function openEnv(n){
  if(n===31&&now()<finalUnlock()){toast("El último sobre estará disponible a las 00:00 del 31 de diciembre.");return}
  if(n>dayIdx(now())){toast(n===31?"El último sobre se abrirá a las 00:00 del 31 de diciembre.":`Paciencia… este sobre se abre el ${n} de diciembre.`);return}
@@ -370,6 +365,6 @@ if(NOMBRE)$("#para").textContent="para "+NOMBRE;
 garland();addEventListener("resize",garland);
 render();setInterval(tick,1000);
 {const t=Math.min(dayIdx(now()),31),el=t>=1&&$(`li[data-n="${t}"]`);if(el)scrollTo(0,el.getBoundingClientRect().top+scrollY-150)}
-try{if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+try{if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js?v=20",{updateViaCache:"none"}).catch(()=>{})}catch(e){}
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!LS.get("hint")){LS.set("hint","1");setTimeout(()=>toast("Para tenerla como app: toca Compartir y luego «Añadir a pantalla de inicio»",9000),1500)}
 </script></body></html>
