@@ -163,7 +163,14 @@ function render(){
  $("#st").innerHTML=`<p class="lab">${lab}</p>`+(cd?'<p class="cd" id="cd"></p>':"");
  tick();
 }
+function updateNewYear(){
+ const el=$("#new-year-clock");if(!el)return;
+ const target=new Date(2027,0,1,0,0,0),s=Math.max(0,Math.ceil((target-now())/1000)),p=n=>String(n).padStart(2,"0");
+ el.textContent=(s>=86400?Math.floor(s/86400)+" d ":"")+p(Math.floor(s%86400/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60);
+ if(s===0)$("#new-year-label").textContent="Feliz Año Nuevo, amor mío. Ya estamos en 2027.";
+}
 function tick(){
+ updateNewYear();
  const t=dayIdx(now());if(t!==shown){render();return}
  const fc=$("#final-clock");if(fc&&now()>=finalUnlock()){const b=$("#final-reveal");if(b){b.disabled=false;b.style.opacity="1";b.style.cursor="pointer";b.textContent="Abrir el último regalo";} }if(fc){const s=Math.max(0,Math.ceil((finalUnlock()-now())/1000)),p=n=>String(n).padStart(2,"0");fc.textContent=(s>=86400?Math.floor(s/86400)+" d ":"")+p(Math.floor(s%86400/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60);}
  const el=$("#cd");if(!el)return;
@@ -213,9 +220,10 @@ function openEnv(n){
  if(n>dayIdx(now())){toast(n===31?"El último sobre se abrirá a las 00:00 del 31 de diciembre.":`Paciencia… este sobre se abre el ${n} de diciembre.`);return}
  const first=!isOp(n),L=D.letters[n-1],o=$("#ov");cur=L;curDay=n;
  $("#env").innerHTML=env(n,"a","e");
- $("#let").innerHTML=`<p class="k">Día ${n}  ·  ${esc(L.k)}</p><h2>${esc(L.t)}</h2><div class="b">${L.b.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div>${songHTML(L)}${day30Song(L)}${treeHTML(n)}${snowHTML(n)}<hr><p class="sg">— El Príncipe Blanco</p><button class="cta" id="x">Guardar en el corazón</button>`;
+ $("#let").innerHTML=`<p class="k">Día ${n}  ·  ${esc(L.k)}</p><h2>${esc(L.t)}</h2><div class="b">${L.b.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div>${n===31?`<section class="music-casket" style="text-align:center"><div class="casket-ornament"><span>✧</span><span>HACIA EL NUEVO AÑO</span><span>✧</span></div><h3>La última medianoche</h3><p id="new-year-clock" style="font:italic 32px Georgia,serif;color:#F6DCA4;font-variant-numeric:tabular-nums"></p><p id="new-year-label" class="casket-dedication">Cuenta regresiva hasta las 00:00 del 1 de enero de 2027.</p></section>`:""}${songHTML(L)}${day30Song(L)}${treeHTML(n)}${snowHTML(n)}<hr><p class="sg">— El Príncipe Blanco</p><button class="cta" id="x">Guardar en el corazón</button>`;
  $("#let").scrollTop=0;o.className="on"+(first?"":" quick");
  requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add("go")));
+ if(n===31)updateNewYear();
  if(first){opened|=1<<(n-1);LS.set("opened",opened)}
 }
 function closeL(){stop();$("#ov").className="";render()}
@@ -365,6 +373,6 @@ if(NOMBRE)$("#para").textContent="para "+NOMBRE;
 garland();addEventListener("resize",garland);
 render();setInterval(tick,1000);
 {const t=Math.min(dayIdx(now()),31),el=t>=1&&$(`li[data-n="${t}"]`);if(el)scrollTo(0,el.getBoundingClientRect().top+scrollY-150)}
-try{if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js?v=20",{updateViaCache:"none"}).catch(()=>{})}catch(e){}
+try{if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js?v=21",{updateViaCache:"none"}).catch(()=>{})}catch(e){}
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!LS.get("hint")){LS.set("hint","1");setTimeout(()=>toast("Para tenerla como app: toca Compartir y luego «Añadir a pantalla de inicio»",9000),1500)}
 </script></body></html>
