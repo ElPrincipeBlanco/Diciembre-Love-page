@@ -126,8 +126,8 @@ const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","di
 let opened=parseInt(LS.get("opened"))||0,shown=-99,cur=null;
 const isOp=n=>(opened>>(n-1))&1;
 const now=()=>new Date();
-const finalUnlock=()=>new Date(2027,0,1,0,0,0);
-const dayIdx=d=>{const n=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,1))/864e5)+1;return n===31&&d<finalUnlock()?30:n};
+const finalUnlock=()=>new Date(2026,11,31,0,0,0);
+const dayIdx=d=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,1))/864e5)+1;
 
 /* ---------- sobres (SVG) ---------- */
 const PAL={l:["#9C97BD","#7D77A3","#5E5784","#494270","#26214A","#D9D5F2"],a:["#FFF2CB","#C8993A","#F7DE86","#B98530","#B3162F","#6F4A0C"],o:["#FAEFDC","#EBD3AE","#C9A678","#B88B5F","#B88B5F","#45302B"]};
@@ -153,7 +153,7 @@ function render(){
  shown=t;
  $("#bar").style.width=oc/31*100+"%";
  $("#cnt").textContent=oc+" de 31 sobres abiertos";
- $("#ls").innerHTML=Array.from({length:31},(_,i)=>{const n=i+1,s=n>t?"l":isOp(n)?"o":"a";return `<li class="${s}" data-n="${n}" role="button" aria-label="Sobre ${n}">${env(n,s)}${n===31&&s==="l"?'<div class="final-count" style="text-align:center;color:#F6DCA4;font:italic 16px Georgia,serif;padding:6px 0">A medianoche · <span id="final-clock"></span></div>':""}</li>`}).join("");
+ $("#ls").innerHTML=Array.from({length:31},(_,i)=>{const n=i+1,s=n===31&&t===30?"a":n>t?"l":isOp(n)?"o":"a";return `<li class="${s}" data-n="${n}" role="button" aria-label="Sobre ${n}">${env(n,s)}</li>`}).join("");
  let lab,cd=false;
  if(t<1){lab="Tu primer sobre se abre en";cd=true}
  else if(oc>=31)lab="Abriste los treinta y un sobres. Gracias por cada día.";
@@ -164,9 +164,9 @@ function render(){
 }
 function tick(){
  const t=dayIdx(now());if(t!==shown){render();return}
- const fc=$("#final-clock");if(fc){const s=Math.max(0,Math.ceil((finalUnlock()-now())/1000)),p=n=>String(n).padStart(2,"0");fc.textContent=(s>=86400?Math.floor(s/86400)+" d ":"")+p(Math.floor(s%86400/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60);}
+ const fc=$("#final-clock");if(fc&&now()>=finalUnlock()){const b=$("#final-reveal");if(b){b.disabled=false;b.style.opacity="1";b.style.cursor="pointer";b.textContent="Abrir el último regalo";} }if(fc){const s=Math.max(0,Math.ceil((finalUnlock()-now())/1000)),p=n=>String(n).padStart(2,"0");fc.textContent=(s>=86400?Math.floor(s/86400)+" d ":"")+p(Math.floor(s%86400/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60);}
  const el=$("#cd");if(!el)return;
- const nx=t<1?1:t+1,s=Math.max(0,Math.floor(((nx===31?finalUnlock():new Date(2026,11,nx))-now())/1e3)),d=Math.floor(s/86400),p=n=>String(n).padStart(2,"0");
+ const nx=t<1?1:t+1,s=Math.max(0,Math.floor((new Date(2026,11,nx)-now())/1e3)),d=Math.floor(s/86400),p=n=>String(n).padStart(2,"0");
  el.textContent=(d>0?d+" d  ":"")+`${p(Math.floor(s%86400/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`;
 }
 let tt;function toast(m,ms=3200){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),ms)}
@@ -207,7 +207,14 @@ function openSnow(){
  w.append(f,x);document.body.append(w);document.body.classList.add("enarbol");
 }
 function closeTree(){$("#tree")?.remove();document.body.classList.remove("enarbol")}
+function showFinalGate(){
+ const o=$("#ov");cur=null;curDay=31;
+ $("#env").innerHTML=env(31,"a","e");
+ $("#let").innerHTML=`<p class="k">Día 31 · El último sobre</p><h2>La espera de medianoche</h2><div class="b"><p>Amor mío, el último regalo de diciembre llegará cuando el reloj marque las doce.</p></div><section class="music-casket" style="text-align:center"><div class="casket-ornament"><span>✧</span><span>CUENTA REGRESIVA</span><span>✧</span></div><p id="final-clock" style="font:italic 32px Georgia,serif;color:#F6DCA4;font-variant-numeric:tabular-nums" aria-live="off"></p><button class="casket-play" id="final-reveal" disabled style="opacity:.55;cursor:not-allowed">🔒 Abrir el último regalo</button><p class="casket-dedication">Disponible a las 00:00 del 31 de diciembre.</p></section><hr><button class="cta" id="x">Volver a los sobres</button>`;
+ $("#let").scrollTop=0;o.className="on quick";requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add("go")));tick();
+}
 function openEnv(n){
+ if(n===31&&now()<finalUnlock()&&dayIdx(now())>=30){showFinalGate();return}
  if(n>dayIdx(now())){toast(n===31?"El último sobre se abrirá a medianoche, al comenzar el 1 de enero.":`Paciencia… este sobre se abre el ${n} de diciembre.`);return}
  const first=!isOp(n),L=D.letters[n-1],o=$("#ov");cur=L;curDay=n;
  $("#env").innerHTML=env(n,"a","e");
@@ -346,7 +353,7 @@ async function play(index){
 }
 /* ---------- eventos ---------- */
 $("#ls").addEventListener("click",e=>{const li=e.target.closest("li");if(li)openEnv(+li.dataset.n)});
-$("#let").addEventListener("click",e=>{const id=e.target.id;if(id=="x")closeL();else if(id=="tr")openTree();else if(id=="nevada")openSnow();else if(id=="pl"){if(st=="idle")play(cur.nana);else stop()}});
+$("#let").addEventListener("click",e=>{const id=e.target.id;if(id=="final-reveal"&&now()>=finalUnlock())openEnv(31);else if(id=="x")closeL();else if(id=="tr")openTree();else if(id=="nevada")openSnow();else if(id=="pl"){if(st=="idle")play(cur.nana);else stop()}});
 $("#ov").addEventListener("click",e=>{if(e.target.id=="ov")closeL()});
 document.addEventListener("keydown",e=>{if(e.key=="Escape"){if($("#tree"))closeTree();else if($("#ov").classList.contains("on"))closeL()}});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
